@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudySprint — a simple study planner built with HTML, CSS and JavaScript." />
+  <title>StudySprint | Your Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> StudySprint</a>
+    <span class="top-note">A little progress every day.</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1>Make today<br /><span>count.</span></h1>
+        <p class="intro">Plan your tasks, keep your focus, and celebrate every small win.</p>
+      </div>
+      <div class="hero-card">
+        <span class="hero-icon">☀</span>
+        <p class="hero-label">TODAY'S REMINDER</p>
+        <p class="hero-quote">You don't have to finish everything. Just start something.</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Your progress">
+      <article class="stat-card"><span class="stat-label">TOTAL TASKS</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span class="stat-label">COMPLETED</span><strong id="doneCount">0</strong></article>
+      <article class="stat-card"><span class="stat-label">YOUR PROGRESS</span><strong id="progressText">0%</strong></article>
+    </section>
+
+    <section class="planner">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE PLAN</p><h2>Your task list</h2></div>
+        <span class="date-pill" id="todayDate"></span>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">New task</label>
+        <input id="taskInput" type="text" maxlength="90" placeholder="e.g. Revise linear algebra…" required />
+        <select id="subjectInput" aria-label="Choose a subject">
+          <option value="Study">Study</option>
+          <option value="Coding">Coding</option>
+          <option value="Personal">Personal</option>
+          <option value="Project">Project</option>
+        </select>
+        <button type="submit">Add task <span>＋</span></button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="active" type="button">To do</button>
+        <button class="filter" data-filter="done" type="button">Completed</button>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state">Nothing here yet. Add your first task above ✨</p>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <p class="progress-caption" id="progressCaption">Every task completed is a step forward.</p>
+    </section>
+
+    <footer><span>Made for learning, built by you.</span><span>HTML · CSS · JavaScript</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
